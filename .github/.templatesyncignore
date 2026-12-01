@@ -9,3 +9,5 @@ environment.yml
 README.md
 # misc
 .idea/
+# workflow files cannot be pushed by the sync, so they are updated by hand
+.github/workflows/
