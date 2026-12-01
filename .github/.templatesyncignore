@@ -1,8 +1,8 @@
 app/
 documentation/
 resources/auxiliary/
-sdk/tests/app/
-sdk/tests/resources/app/
+tests/app/
+tests/resources/app/
 app-configuration.json
 appspec.json
 environment.yml
