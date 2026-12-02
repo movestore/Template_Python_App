@@ -5,6 +5,7 @@ import pluggy
 from dotenv import load_dotenv
 from dataclasses import dataclass
 
+from sdk import moveapps_alert
 from sdk.moveapps_pickle import MoveAppsPickle
 
 
@@ -27,8 +28,10 @@ class MoveAppsExecutor:
             self.__configure_logging()
             self.__load_environment()
             data = self.__load_input()
+            moveapps_alert.reset()
             output = self.__call_app(data)
             self.__store_output(output)
+            moveapps_alert.write(os.environ.get('APP_ARTIFACTS_DIR', './resources/output'))
         except Exception as exception:
             self.__store_error(exception)
             raise exception
