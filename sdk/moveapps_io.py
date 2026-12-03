@@ -2,6 +2,8 @@ import os
 import logging
 from deprecated import deprecated
 
+from sdk import moveapps_alert
+
 
 class MoveAppsIo:
 
@@ -129,3 +131,14 @@ class MoveAppsIo:
         """
         app_artifacts_dir = os.environ.get('APP_ARTIFACTS_DIR', './resources/output')
         return os.path.join(app_artifacts_dir, artifact_file_name)
+
+    @staticmethod
+    def alert(text: str = '') -> None:
+        """
+        Raises an alert for this app run (optional).
+        MoveApps can then notify the workflow owner, using the alert conditions the user configured.
+        Call it at most once per run; a second call replaces the text.
+
+        :param text: A message describing why the alert was raised
+        """
+        moveapps_alert.alert(text)

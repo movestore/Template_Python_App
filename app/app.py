@@ -38,6 +38,10 @@ class App(object):
         else:
             logging.warning("Nothing to plot")
 
+        # Optional: send an alert once the result has at least `min_locations` locations.
+        if result is not None and len(result) >= config.get("min_locations", 1):
+            MoveAppsIo.alert(f'The result has {len(result)} locations.')
+
         # showcase accessing auxiliary files
         auxiliary_file_a = MoveAppsIo.get_auxiliary_file_path("auxiliary-file-a")
         with open(auxiliary_file_a, 'r') as f:

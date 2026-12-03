@@ -5,6 +5,7 @@ from app.app import App
 from sdk.moveapps_io import MoveAppsIo
 import pandas as pd
 import movingpandas as mpd
+from unittest.mock import patch
 
 
 class MyTestCase(unittest.TestCase):
@@ -119,6 +120,31 @@ class MyTestCase(unittest.TestCase):
 
         # verify
         self.assertIsNone(actual)
+
+    def test_alert_when_result_reaches_min_locations(self):
+        # prepare
+        data: mpd.TrajectoryCollection = pd.read_pickle(os.path.join(ROOT_DIR, 'tests/resources/app/input4_LatLon.pickle.gz'))
+        config: dict = {"year": 2014, "min_locations": 1}
+
+        # execute
+        with patch.object(MoveAppsIo, 'alert') as alert:
+            actual = self.sut.execute(data=data, config=config)
+
+        # verify
+        alert.assert_called_once()
+        self.assertIn(str(len(actual.to_point_gdf())), alert.call_args[0][0])
+
+    def test_no_alert_below_min_locations(self):
+        # prepare
+        data: mpd.TrajectoryCollection = pd.read_pickle(os.path.join(ROOT_DIR, 'tests/resources/app/input4_LatLon.pickle.gz'))
+        config: dict = {"year": 2014, "min_locations": 10 ** 9}
+
+        # execute
+        with patch.object(MoveAppsIo, 'alert') as alert:
+            self.sut.execute(data=data, config=config)
+
+        # verify
+        alert.assert_not_called()
 
     """
     # Use this test if the App should return the input data
