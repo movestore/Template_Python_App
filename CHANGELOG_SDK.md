@@ -1,5 +1,10 @@
 # Changelog SDK
 
+## 2026-12 `v3.2.0`
+
+- added `MoveAppsIo.alert(text)`: an App raises an alert; the SDK writes `moveapps-alert-state.json` after every run, "not met" included
+- the template shows one optional alert condition (`min_locations`)
+
 ## 2026-11 `v3.1.2`
 
 - deleted deprecated auxiliary/local-files folder
