@@ -1,4 +1,5 @@
 {
   "app-name": "MoveApps Python SDK",
-  "year": 2014
+  "year": 2014,
+  "min_locations": 1
 }

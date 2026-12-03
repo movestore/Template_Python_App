@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "settings": [
     {
       "id": "app-name",
@@ -22,6 +22,17 @@
       "type": "USER_FILE"
     }
   ],
+  "alert": {
+    "conditions": [
+      {
+        "id": "min_locations",
+        "name": "Alert at locations",
+        "description": "Optional: send an alert when the result has at least this many locations.",
+        "type": "INTEGER",
+        "defaultValue": 1
+      }
+    ]
+  },
   "providedAppFiles": [
     {
       "settingId": "auxiliary-file-a",

@@ -63,6 +63,8 @@ The App should work for any kind of (location) data.
 
 *Example:* `Radius of resting site` (radius): Defined radius the animal has to stay in for a given duration of time for it to be considered resting site. Unit: `metres`. Default: `1000`.
 
+*Alert condition (optional):* `Alert at locations` (min_locations): sends an alert once the result has at least this many locations. Default: `1`.
+
 ### Changes in output data
 *Specify here how and if the App modifies the input data. Describe clearly what e.g. each additional column means.*
 
