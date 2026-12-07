@@ -1,5 +1,12 @@
 # Changelog SDK
 
+## 2026-12 `v3.1.3`
+
+- Fixed failing template sync workflow in app repositories:
+    - Updated `actions/checkout` to `v7` and `actions-template-sync` to `v2`, and added the job permissions the new action version needs
+    - Added `.github/workflows/` to `.github/.templatesyncignore`, since the sync cannot push changes to workflow files
+- Fixed the paths of the app's tests in `.github/.templatesyncignore` (`tests/app/`, `tests/resources/app/`), so the sync no longer overwrites them
+
 ## 2026-11 `v3.1.2`
 
 - deleted deprecated auxiliary/local-files folder
