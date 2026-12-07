@@ -4,7 +4,9 @@ import logging
 import pluggy
 from dotenv import load_dotenv
 from dataclasses import dataclass
+from movingpandas import TrajectoryCollection
 
+from sdk import moveapps_alert
 from sdk.moveapps_pickle import MoveAppsPickle
 
 
@@ -27,8 +29,10 @@ class MoveAppsExecutor:
             self.__configure_logging()
             self.__load_environment()
             data = self.__load_input()
+            moveapps_alert.reset()
             output = self.__call_app(data)
             self.__store_output(output)
+            moveapps_alert.write(os.environ.get('APP_ARTIFACTS_DIR', './resources/output'))
         except Exception as exception:
             self.__store_error(exception)
             raise exception
@@ -87,4 +91,10 @@ class MoveAppsExecutor:
 
     def __call_app(self, data):
         outputs = self._pm.hook.execute(data=data, config=self.env.app_configuration)
+
+        # pluggy drops `None` results, so an App returning `None` leaves no output at all.
+        # An empty collection is the empty result the next App and the cargo-agent can read.
+        if not outputs:
+            logging.warning('the App returned None: storing an empty TrajectoryCollection')
+            return TrajectoryCollection([])
         return outputs[0]
